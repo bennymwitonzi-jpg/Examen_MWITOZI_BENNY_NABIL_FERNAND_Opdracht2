@@ -1,0 +1,27 @@
+import os
+import shutil
+
+#huidige folder
+print(os.getcwd())#kopieer
+
+
+#bronfolder
+os.chdir("C:/Users/mbnf2/PycharmProjects/PythonProject2/Toets prep/Oop/1.0")#fix \ probleem door /
+
+
+#maak safe folder
+if os.path.exists("Safefolder"):
+    print("Deze folder bestaat al.")
+else:
+    os.mkdir("Safefolder")
+
+
+#kopieer de folders naar de safe folder
+for file in os.listdir():
+    if os.path.isfile(file):#fix voor het proberen te printen van de Safefolder
+        print(file)
+        shutil.copy(file,"Safefolder")
+
+shutil.move("C:/Users/mbnf2/PycharmProjects/PythonProject2/Toets prep/Oop/1.0/Safefolder","C:/Users/mbnf2/PycharmProjects/PythonProject2/Opdracht 2")
+
+print("Het script werd correct uitgevoerd.")
